@@ -1,6 +1,5 @@
-# Canonical host: https://kuzivakwashe.online
-# Non-canonical hosts (preview subdomains, www) are 301-redirected at the edge
-# and additionally send X-Robots-Tag: noindex, nofollow.
+# Canonical host: https://www.gokuzi.online
+# The apex redirects to www. Preview and staging pages send X-Robots-Tag: noindex, nofollow.
 
 User-agent: *
 Allow: /
@@ -25,5 +24,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://kuzivakwashe.online/sitemap.xml
-Host: kuzivakwashe.online
+Sitemap: https://www.gokuzi.online/sitemap.xml

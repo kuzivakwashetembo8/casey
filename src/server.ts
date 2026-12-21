@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SITE_URL } from "./lib/seo";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -37,45 +38,26 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
-// Canonical production host. Everything else (www, preview subdomains,
-// lovable.app previews) 301s here so link equity and canonical signals
-// consolidate on a single domain.
-const CANONICAL_HOST = "kuzivakwashe.online";
+const canonicalSite = new URL(SITE_URL);
+const apexHost = canonicalSite.hostname.replace(/^www\./, "");
 
 function canonicalRedirect(request: Request): Response | null {
   const url = new URL(request.url);
-  const host = url.hostname;
+  // Redirect only the production apex, not preview or local hosts.
+  if (apexHost === canonicalSite.hostname || url.hostname !== apexHost) return null;
 
-  // Never redirect localhost / sandbox / private hosts.
-  if (
-    host === CANONICAL_HOST ||
-    host === "localhost" ||
-    host.endsWith(".localhost") ||
-    host.endsWith(".local") ||
-    /^\d+\.\d+\.\d+\.\d+$/.test(host)
-  ) {
-    return null;
-  }
-
-  // www.kuzivakwashe.online -> kuzivakwashe.online (strict 301).
-  if (host === `www.${CANONICAL_HOST}`) {
-    url.hostname = CANONICAL_HOST;
-    url.protocol = "https:";
-    return Response.redirect(url.toString(), 301);
-  }
-
-  return null;
+  url.protocol = canonicalSite.protocol;
+  url.host = canonicalSite.host;
+  url.port = canonicalSite.port;
+  return Response.redirect(url.toString(), 308);
 }
 
-// Add crawler-directed headers:
-// - noindex any non-canonical host (preview / staging domains) so Google
-//   never indexes the lovable.app preview.
-// - noindex /api/* endpoints regardless of host.
+// Exclude noncanonical hosts and API endpoints from indexing.
 function applyRobotsHeaders(request: Request, response: Response): Response {
   const url = new URL(request.url);
   const host = url.hostname;
-  const isCanonical = host === CANONICAL_HOST;
-  const isApi = url.pathname.startsWith("/api/");
+  const isCanonical = host === canonicalSite.hostname;
+  const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
 
   if (isCanonical && !isApi) return response;
 
@@ -100,10 +82,13 @@ export default {
       return applyRobotsHeaders(request, normalized);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return applyRobotsHeaders(
+        request,
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };

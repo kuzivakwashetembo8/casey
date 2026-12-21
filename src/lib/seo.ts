@@ -1,5 +1,5 @@
 // Central SEO config for Kuzi's website development offer.
-export const SITE_URL = "https://kuzivakwashe.online";
+export const SITE_URL = "https://www.gokuzi.online";
 export const SITE_NAME = "Kuzi — R1,000 Business Websites";
 export const SITE_LOCALE = "en_ZA";
 export const SITE_LANG = "en-ZA";
