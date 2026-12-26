@@ -23,7 +23,7 @@ export function Hero() {
             real-world business.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground sm:text-lg">
-            I'm Casey, a software engineer focused on full-stack applications, intelligent systems and digital infrastructure for corporate environments.
+            Casey. Software engineer for corporate environments.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#contact" className="rounded-xl bg-gradient-neon px-6 py-3.5 text-sm font-semibold text-background shadow-neon transition hover:-translate-y-0.5">
@@ -65,7 +65,7 @@ export function Hero() {
           <div className="relative w-full max-w-sm rounded-3xl glass-strong p-7 shadow-neon" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setShowInfo(false)} aria-label="Close" className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full glass"><X className="h-4 w-4" /></button>
             <h2 className="font-display text-2xl font-semibold">Casey · Software engineer</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Known as Kuzi in the developer community, I work across application interfaces, back-end systems and deployment.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Known as Kuzi in the developer community.</p>
           </div>
         </div>
       )}

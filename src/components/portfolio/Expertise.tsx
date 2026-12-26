@@ -2,15 +2,15 @@ import { Section, SectionHeader } from "./Section";
 type Domain = { name: string; desc: string; glow: "cyan" | "violet" | "magenta"; logo: string };
 
 const domains: Domain[] = [
-  { logo: "/brands/windows11.svg", name: "Windows CMD", desc: "Command-line tools for files, system settings and network checks.", glow: "cyan" },
-  { logo: "/brands/vscode.svg", name: "Visual Studio Code", desc: "The editor I use to write, test and maintain website code.", glow: "violet" },
-  { logo: "/brands/html5.svg", name: "HTML", desc: "The structure and content of every website page.", glow: "magenta" },
-  { logo: "/brands/css3.svg", name: "CSS", desc: "Responsive layouts and styling for phones, tablets and desktops.", glow: "cyan" },
-  { logo: "/brands/javascript.svg", name: "JavaScript", desc: "Interactive features that make websites work.", glow: "magenta" },
-  { logo: "/brands/linux.svg", name: "Linux", desc: "Server environments used to run web applications.", glow: "violet" },
-  { logo: "/brands/supabase.svg", name: "Supabase", desc: "Database, sign-in, file storage and back-end services.", glow: "cyan" },
-  { logo: "/brands/vercel.svg", name: "Vercel", desc: "Website hosting and deployment tools.", glow: "violet" },
-  { logo: "/brands/lovable.svg", name: "Lovable", desc: "A tool in my development toolkit for building web applications.", glow: "magenta" },
+  { logo: "/brands/windows11.svg", name: "Windows CMD", desc: "System administration.", glow: "cyan" },
+  { logo: "/brands/vscode.svg", name: "Visual Studio Code", desc: "Development environment.", glow: "violet" },
+  { logo: "/brands/html5.svg", name: "HTML", desc: "Semantic markup.", glow: "magenta" },
+  { logo: "/brands/css3.svg", name: "CSS", desc: "Responsive interfaces.", glow: "cyan" },
+  { logo: "/brands/javascript.svg", name: "JavaScript", desc: "Application logic.", glow: "magenta" },
+  { logo: "/brands/linux.svg", name: "Linux", desc: "Server environments.", glow: "violet" },
+  { logo: "/brands/supabase.svg", name: "Supabase", desc: "Database, authentication and storage.", glow: "cyan" },
+  { logo: "/brands/vercel.svg", name: "Vercel", desc: "Cloud deployment.", glow: "violet" },
+  { logo: "/brands/lovable.svg", name: "Lovable", desc: "Application development.", glow: "magenta" },
 ];
 
 const glowClass: Record<string, string> = {
@@ -22,7 +22,7 @@ const glowClass: Record<string, string> = {
 export function Expertise() {
   return (
     <Section id="expertise" reveal="up">
-      <SectionHeader eyebrow="Technical expertise" title={<>Engineering across <span className="text-gradient-neon">the full stack.</span></>} description="Application interfaces, back-end services, data infrastructure and deployment." />
+      <SectionHeader eyebrow="Technical expertise" title={<>Engineering across <span className="text-gradient-neon">the full stack.</span></>} description="Development and infrastructure." />
       <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {domains.map(({ logo, name, desc, glow }, i) => (
           <div key={name} className="card-elevated group relative overflow-hidden rounded-2xl glass p-6 transition hover:-translate-y-1 hover:border-[oklch(0.66_0.27_305/0.5)]">

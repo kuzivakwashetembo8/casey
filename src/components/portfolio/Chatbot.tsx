@@ -356,9 +356,9 @@ export function Chatbot({ open, onClose }: { open: boolean; onClose: () => void 
           {messages.length === 0 && (
             <div className="grid h-full place-items-center text-center">
               <div className="max-w-sm">
-                <div className="font-display text-xl">Hi, I can help with business engagements with Casey</div>
+                <div className="font-display text-xl">Business desk</div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Discuss corporate projects, technical consultations, recruitment or partnerships.
+                  Projects, consultations, recruitment and partnerships.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {[
@@ -437,7 +437,7 @@ export function Chatbot({ open, onClose }: { open: boolean; onClose: () => void 
                   submit();
                 }
               }}
-              placeholder="Describe your business requirements…"
+              placeholder="Business enquiry…"
               rows={1}
               className="flex-1 resize-none bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground max-h-32"
             />

@@ -9,9 +9,9 @@ const projects = [
     domain: "acgc.site",
     link: "https://acgc.site",
     tag: "Education · Theology",
-    desc: "A learning portal for the African Centre for Global Christianity, supporting the institution’s theology education programmes and digital learning experience.",
+    desc: "Digital learning portal for theology programmes.",
     capabilities: ["Online learning", "Theology education", "Digital learning portal"],
-    outcome: "A central online destination for theology education.",
+    outcome: "Centralised learning.",
     accent: "violet",
   },
   {
@@ -19,9 +19,9 @@ const projects = [
     domain: "firstaidapp.co.za",
     link: "https://firstaidapp.co.za",
     tag: "Healthcare · Emergency Support",
-    desc: "An AI-assisted emergency support platform that helps patients communicate their needs, connect with doctors and identify relevant prescription information.",
+    desc: "AI-assisted emergency support and doctor connection.",
     capabilities: ["AI-assisted support", "Doctor connection", "Prescription identification"],
-    outcome: "Helping patients access relevant support during emergencies.",
+    outcome: "Access to emergency support.",
     accent: "magenta",
   },
   {
@@ -29,9 +29,9 @@ const projects = [
     domain: "greyanalytics.co.za",
     link: "https://greyanalytics.co.za",
     tag: "Finance · Risk & Audit",
-    desc: "A financial document analytics platform that helps identify calculation errors, flag potential fraud indicators and support auditing processes.",
+    desc: "Financial document analysis and audit support.",
     capabilities: ["Document analysis", "Error detection", "Fraud indicators", "Audit support"],
-    outcome: "Clearer financial reviews and more focused audit work.",
+    outcome: "Focused financial review.",
     accent: "cyan",
   },
   {
@@ -39,9 +39,9 @@ const projects = [
     domain: "salearn.online",
     link: "https://salearn.online",
     tag: "Education · Career Development",
-    desc: "An education platform for South African students to calculate APS scores, explore careers matched to their marks, find opportunities and apply to universities.",
+    desc: "South African education and career discovery platform.",
     capabilities: ["APS calculator", "Career matching", "Job discovery", "University applications"],
-    outcome: "Connecting academic results with education and career opportunities.",
+    outcome: "Education and career pathways.",
     accent: "violet",
   },
   {
@@ -49,9 +49,9 @@ const projects = [
     domain: "cwengapeter.info",
     link: "https://cwengapeter.info",
     tag: "Professional Services · Legal",
-    desc: "A professional portfolio website for a lawyer, presenting a clear digital profile and an accessible point of contact for prospective clients.",
+    desc: "Digital profile and enquiry platform for legal services.",
     capabilities: ["Professional profile", "Legal portfolio", "Client enquiries"],
-    outcome: "A focused online presence for a legal professional.",
+    outcome: "Professional client access.",
     accent: "magenta",
   },
 ];
@@ -91,7 +91,7 @@ export function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeader
           eyebrow="Selected Work"
-          title={<>Digital solutions for<br /><span className="text-gradient-neon">real-world needs.</span></>}
+          title={<>Selected<br /><span className="text-gradient-neon">engineering work.</span></>}
         />
         <a href="#contact" className="glass rounded-xl px-5 py-2.5 text-sm font-medium transition hover:bg-[oklch(0.3_0.1_285/0.4)]">
           Discuss a project →
