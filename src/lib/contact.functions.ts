@@ -14,10 +14,10 @@ export const sendContactEmail = createServerFn({ method: "POST" })
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) throw new Error("RESEND_API_KEY not configured");
 
-    const subject = data.subject?.trim() || `New portfolio inquiry from ${data.name}`;
+    const subject = data.subject?.trim() || `New business enquiry from ${data.name}`;
     const html = `
       <div style="font-family: system-ui, sans-serif; line-height:1.6;">
-        <h2 style="margin:0 0 16px">New portfolio inquiry</h2>
+        <h2 style="margin:0 0 16px">New business enquiry</h2>
         <p><strong>Name:</strong> ${escape(data.name)}</p>
         <p><strong>Email:</strong> ${escape(data.email)}</p>
         <p><strong>Subject:</strong> ${escape(subject)}</p>
@@ -32,7 +32,7 @@ export const sendContactEmail = createServerFn({ method: "POST" })
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        from: "K.C.T. Portfolio <onboarding@resend.dev>",
+        from: "Casey Business Engagement <onboarding@resend.dev>",
         to: ["kuzivakwashetembo8@gmail.com"],
         reply_to: data.email,
         subject,
@@ -41,8 +41,8 @@ export const sendContactEmail = createServerFn({ method: "POST" })
     });
 
     if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`Resend failed: ${res.status} ${text}`);
+      
+      throw new Error("Email delivery failed");
     }
     return { ok: true as const };
   });

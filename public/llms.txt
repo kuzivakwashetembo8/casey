@@ -1,15 +1,6 @@
-# K.C.T. — Kuzivakwashe Tembo
+# Casey — Software Engineering
 
-Personal portfolio of Kuzivakwashe Tembo (K.C.T.), an IT specialist focused on
-end-user computing, networks, cloud, cybersecurity, automation, data and AI.
+Casey (known as Kuzi in the developer community) focuses on corporate digital solutions, full-stack applications, AI integration and infrastructure.
 
-## Site
-- Home: https://kuzivakwashe.online/
-
-## Key sections (single-page)
-- Expertise, Capabilities, Projects, Systems, Stack, Journey, Philosophy, Contact
-
-## Contact
-- Email: dev@kuzivakwashe.online
-- Phone: +27 69 489 3925
-- GitHub: https://github.com/kuzivakwashetembo8
+Site: https://www.gokuzi.online/
+Business engagement: https://www.gokuzi.online/#contact

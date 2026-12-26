@@ -22,7 +22,7 @@ const glowClass: Record<string, string> = {
 export function Expertise() {
   return (
     <Section id="expertise" reveal="up">
-      <SectionHeader eyebrow="My technology stack" title={<>Full-stack skills. <span className="text-gradient-neon">One complete website.</span></>} description="I work on both sides of a website: what customers see and the back-end features that make it work." />
+      <SectionHeader eyebrow="Technical expertise" title={<>Engineering across <span className="text-gradient-neon">the full stack.</span></>} description="Application interfaces, back-end services, data infrastructure and deployment." />
       <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {domains.map(({ logo, name, desc, glow }, i) => (
           <div key={name} className="card-elevated group relative overflow-hidden rounded-2xl glass p-6 transition hover:-translate-y-1 hover:border-[oklch(0.66_0.27_305/0.5)]">

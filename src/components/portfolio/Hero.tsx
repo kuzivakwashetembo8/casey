@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Info, X } from "lucide-react";
+import { X } from "lucide-react";
 
 export function Hero() {
   const [showInfo, setShowInfo] = useState(false);
@@ -13,28 +13,28 @@ export function Hero() {
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-mono">
             <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-[oklch(0.75_0.2_150)]" />
-            <span className="text-muted-foreground">Websites for businesses · One price</span>
+            <span className="text-muted-foreground">Software engineering · Corporate solutions</span>
           </div>
           <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Your business.
+            Engineering digital
             <br />
-            <span className="text-gradient-neon">Online for</span>
+            <span className="text-gradient-neon">solutions for</span>
             <br />
-            R1,000.
+            real-world business.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground sm:text-lg">
-            I'm Kuzi. I build full-stack websites for businesses, from the pages customers read to the features they use. Every website has the same straightforward price: <strong>R1,000.</strong>
+            I'm Casey, a software engineer focused on full-stack applications, intelligent systems and digital infrastructure for corporate environments.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#package" className="rounded-xl bg-gradient-neon px-6 py-3.5 text-sm font-semibold text-background shadow-neon transition hover:-translate-y-0.5">
-              See what's included →
+            <a href="#contact" className="rounded-xl bg-gradient-neon px-6 py-3.5 text-sm font-semibold text-background shadow-neon transition hover:-translate-y-0.5">
+              Discuss an engagement →
             </a>
-            <a href="#contact" className="glass rounded-xl px-6 py-3.5 text-sm font-semibold text-foreground transition hover:bg-[oklch(0.3_0.1_285/0.4)]">
-              Contact Kuzi
+            <a href="#projects" className="glass rounded-xl px-6 py-3.5 text-sm font-semibold text-foreground transition hover:bg-[oklch(0.3_0.1_285/0.4)]">
+              Selected work
             </a>
           </div>
           <dl className="mt-12 grid max-w-md grid-cols-3 gap-6">
-            {[{ k: "R1,000", v: "One price" }, { k: "10", v: "Basic pages" }, { k: "5", v: "Features" }].map((s) => (
+            {[{ k: "Full-stack", v: "Applications" }, { k: "AI", v: "Integration" }, { k: "Cloud", v: "Infrastructure" }].map((s) => (
               <div key={s.v}>
                 <dt className="font-display text-2xl font-bold text-gradient-neon sm:text-3xl">{s.k}</dt>
                 <dd className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{s.v}</dd>
@@ -64,8 +64,8 @@ export function Hero() {
         <div className="fixed inset-0 z-[100] grid place-items-center bg-background/80 p-4 backdrop-blur-xl" onClick={() => setShowInfo(false)}>
           <div className="relative w-full max-w-sm rounded-3xl glass-strong p-7 shadow-neon" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setShowInfo(false)} aria-label="Close" className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full glass"><X className="h-4 w-4" /></button>
-            <h2 className="font-display text-2xl font-semibold">Hi, I'm Kuzi.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">I build complete websites for businesses. I work across the front end and back end, so the design, pages and working features come together as one website.</p>
+            <h2 className="font-display text-2xl font-semibold">Casey · Software engineer</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Known as Kuzi in the developer community, I work across application interfaces, back-end systems and deployment.</p>
           </div>
         </div>
       )}

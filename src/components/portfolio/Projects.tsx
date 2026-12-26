@@ -91,7 +91,7 @@ export function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeader
           eyebrow="Selected Work"
-          title={<>Websites built for<br /><span className="text-gradient-neon">real-world needs.</span></>}
+          title={<>Digital solutions for<br /><span className="text-gradient-neon">real-world needs.</span></>}
         />
         <a href="#contact" className="glass rounded-xl px-5 py-2.5 text-sm font-medium transition hover:bg-[oklch(0.3_0.1_285/0.4)]">
           Discuss a project →
@@ -155,7 +155,7 @@ export function Projects() {
                           ))}
                         </div>
                         <div className="mt-5 border-t border-white/15 pt-4 text-xs leading-snug text-white/85">
-                          {p.outcome}
+                          Intended business value: {p.outcome}
                         </div>
                       </div>
                     </a>

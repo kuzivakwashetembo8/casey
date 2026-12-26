@@ -10,13 +10,13 @@ type Field = "name" | "email" | "message";
 const FIELD_META: Record<Field, { label: string; placeholder: string; icon: typeof User; type: string; multiline?: boolean }> = {
   name: { label: "What's your name?", placeholder: "e.g. Jane Doe", icon: User, type: "text" },
   email: { label: "Best email to reach you?", placeholder: "you@example.com", icon: AtSign, type: "email" },
-  message: { label: "What should I tell Kuzi?", placeholder: "A short message with context, timelines, budget…", icon: MessageSquare, type: "text", multiline: true },
+  message: { label: "What should I tell Casey?", placeholder: "A short message with context, timelines, budget…", icon: MessageSquare, type: "text", multiline: true },
 };
 
 function ContactCard() {
   return (
     <div className="mt-2 glass-strong rounded-2xl p-4 space-y-2 text-sm">
-      <div className="font-display font-semibold text-foreground">Reach Kuzi directly</div>
+      <div className="font-display font-semibold text-foreground">Reach Casey directly</div>
       <a href="mailto:kuzivakwashetembo8@gmail.com" className="flex items-center gap-2.5 hover:text-[oklch(0.78_0.18_220)] transition">
         <Mail className="h-4 w-4" /> kuzivakwashetembo8@gmail.com
       </a>
@@ -102,13 +102,13 @@ function EmailStatusCard({ state, error }: { state: "sending" | "sent" | "error"
     <div className="mt-2 glass-strong rounded-2xl p-4 text-sm">
       {state === "sending" && (
         <div className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" /> Sending your message to Kuzi…
+          <Loader2 className="h-4 w-4 animate-spin" /> Sending your message to Casey…
         </div>
       )}
       {state === "sent" && (
         <div className="flex items-center gap-2 text-foreground">
           <Check className="h-4 w-4 text-[oklch(0.72_0.18_150)]" />
-          Message delivered. Kuzi will get back to you soon.
+          Message delivered. Casey will get back to you soon.
         </div>
       )}
       {state === "error" && (
@@ -338,7 +338,7 @@ export function Chatbot({ open, onClose }: { open: boolean; onClose: () => void 
               K
             </span>
             <div>
-              <div className="font-display text-base font-semibold">Ask Kuzi</div>
+              <div className="font-display text-base font-semibold">Ask Casey</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">AI Concierge · Online</div>
             </div>
           </div>
@@ -356,15 +356,15 @@ export function Chatbot({ open, onClose }: { open: boolean; onClose: () => void 
           {messages.length === 0 && (
             <div className="grid h-full place-items-center text-center">
               <div className="max-w-sm">
-                <div className="font-display text-xl">Hi, I can help with Kuzi’s website services</div>
+                <div className="font-display text-xl">Hi, I can help with business engagements with Casey</div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Ask about Kuzi’s R1,000 business website package, his work, technology stack, or how to hire him.
+                  Discuss corporate projects, technical consultations, recruitment or partnerships.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {[
-                    "What is included in the R1,000 website?",
-                    "I want to hire Kuzi",
-                    "How do I contact Kuzi?",
+                    "Discuss a corporate project",
+                    "Engineering recruitment",
+                    "Request a consultation",
                   ].map((q) => (
                     <button
                       key={q}
@@ -437,7 +437,7 @@ export function Chatbot({ open, onClose }: { open: boolean; onClose: () => void 
                   submit();
                 }
               }}
-              placeholder="Ask about services, projects, or the website package…"
+              placeholder="Describe your business requirements…"
               rows={1}
               className="flex-1 resize-none bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground max-h-32"
             />

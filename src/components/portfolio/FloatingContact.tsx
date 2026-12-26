@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MessageCircle, Phone, Mail, X, Headset } from "lucide-react";
 import { Chatbot } from "./Chatbot";
 
@@ -10,17 +10,10 @@ export function FloatingContact() {
   const [open, setOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
 
-  // After profile intro finishes (~4s), auto-open the contact menu to
-  // showcase the actions, then smoothly close after a few seconds.
-  useEffect(() => {
-    const openT = setTimeout(() => setOpen(true), 4200);
-    const closeT = setTimeout(() => setOpen(false), 8200);
-    return () => { clearTimeout(openT); clearTimeout(closeT); };
-  }, []);
 
   const actions = [
     {
-      label: "Chat with AI",
+      label: "Business liaison",
       onClick: () => {
         setChatOpen(true);
         setOpen(false);
@@ -42,7 +35,7 @@ export function FloatingContact() {
     },
     {
       label: "Email",
-      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry for Kuzi")}&body=${encodeURIComponent("You can write your message here")}`,
+      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Business enquiry for Casey")}&body=${encodeURIComponent("You can write your message here")}`,
       icon: Mail,
       glow: "shadow-glow-magenta",
     },
@@ -57,7 +50,7 @@ export function FloatingContact() {
   return (
     <>
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-      {actions.map((a, i) => {
+      {(open ? actions : []).map((a, i) => {
         const Icon = a.icon;
         const className = `group grid h-12 w-12 place-items-center rounded-full glass-strong text-foreground backdrop-blur-2xl transition-all duration-300 hover:scale-110 ${a.glow} ${
           open

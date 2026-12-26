@@ -350,3 +350,11 @@ a[href*="lovable.dev/projects/0d171e46-a2ec-4c61-96e7-1a2d79e0c0b6"],
 .preserve-3d { transform-style: preserve-3d; }
 .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .rotate-y-180 { transform: rotateY(180deg); }
+
+/* Corporate light mode only; preserve the original dark palette. */
+.light { --primary: #243b53; --accent: #315d7b; --ring: #315d7b; --gradient-neon: linear-gradient(135deg,#243b53,#315d7b); --gradient-bg: linear-gradient(180deg,#f3f6f9,#fff 55%); --shadow-neon: 0 12px 32px -16px #33415555; }
+.light .glass,.light .glass-strong { background: #fff; border: 1px solid #d9e1e8; }
+.light .grid-bg { opacity: .15; }
+.light .blur-3xl { opacity: .08; }
+.light .bg-gradient-neon { color: white; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
