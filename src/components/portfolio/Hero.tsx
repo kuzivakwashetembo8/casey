@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 
 export function Hero() {
   const [showInfo, setShowInfo] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   return (
     <section className="relative overflow-hidden pt-36 pb-24 lg:pt-44 lg:pb-32">
@@ -44,20 +45,14 @@ export function Hero() {
         </div>
         <div className="relative">
           <div className="relative aspect-[4/3] w-full overflow-hidden glass-strong rounded-3xl p-1 shadow-neon">
-            <img
-              src="/Certificate.jpg"
-              alt="K.C.T. certification"
-              className="h-full w-full select-none rounded-[1.4rem] object-cover pointer-events-none"
-              draggable={false}
-            />
-            <button
-              type="button"
-              onContextMenu={(e) => e.preventDefault()}
-              onClick={() => setShowInfo(true)}
-              aria-label="Certificate information"
-              className="absolute inset-0 z-10 cursor-help rounded-[1.4rem]"
-            />
+            <button type="button" aria-label={flipped ? "Show original certificate" : "Show Office Administration certificate"} aria-pressed={flipped} onClick={() => setFlipped(v => !v)} className="relative block h-full w-full rounded-[1.4rem] focus-visible:outline focus-visible:outline-2" style={{ perspective: "1200px" }}>
+              <span className="relative block h-full w-full transition-transform duration-700 motion-reduce:transition-none" style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}>
+                <img src="/Certificate.jpg" alt="K.C.T. certification" aria-hidden={flipped} draggable={false} className="absolute inset-0 h-full w-full rounded-[1.4rem] object-contain select-none" style={{ backfaceVisibility: "hidden" }} />
+                <img src="/office-administration.png" alt="Office Administration certificate representation" aria-hidden={!flipped} draggable={false} className="absolute inset-0 h-full w-full rounded-[1.4rem] object-contain select-none" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }} />
+              </span>
+            </button>
           </div>
+          <div className="mt-2 flex justify-between text-xs text-muted-foreground"><span>Tap certificate to flip</span><button type="button" onClick={() => setShowInfo(true)} className="underline">Information</button></div>
         </div>
       </div>
       {showInfo && (
